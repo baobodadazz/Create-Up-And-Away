@@ -34,5 +34,11 @@
   "tooltip.create_up_and_away.core_deploying": "下一步：机械手安装齿轮",
   "tooltip.create_up_and_away.motor_charge": "储能：%s%%",
   "jade.create_up_and_away.motor": "扭簧储能：%s%%",
-  "jade.create_up_and_away.suit": "飞行服储能：%s%%"
+  "jade.create_up_and_away.suit": "飞行服储能：%s%%",
+  "block.create_up_and_away.flight_protocol_charging_field_generator": "协议充电场发生器",
+  "goggles.create_up_and_away.flight_protocol_charging_field_generator_inactive": "充电场未启用：需要至少256 RPM",
+  "goggles.create_up_and_away.flight_protocol_charging_field_generator_range": "充电范围：%s × %s 区块",
+  "goggles.create_up_and_away.flight_protocol_charging_field_generator_input": "顶部输入 8 SU/RPM；至少 256 RPM；覆盖 1×1 区块；仅为穿着的飞行服充电",
+  "block.create_up_and_away.optimized_flight_protocol_charging_field_generator": "优化的协议充电场发生器",
+  "goggles.create_up_and_away.optimized_flight_protocol_charging_field_generator_input": "顶部输入 32 SU/RPM；至少 256 RPM；覆盖 3×3 区块；仅为穿着的飞行服充电"
 }

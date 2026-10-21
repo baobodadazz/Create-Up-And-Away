@@ -48,6 +48,7 @@ public final class CommonEvents {
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        FlightProtocolChargingFieldGeneratorBlockEntity.chargeWornSuit(player);
         ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
 
         if (FlightSystem.active(player)) {

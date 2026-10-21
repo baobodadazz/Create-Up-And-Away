@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " B ",
+    "SCS",
+    " P "
+  ],
+  "key": {
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "C": {
+      "item": "create_up_and_away:levitation_core"
+    },
+    "P": {
+      "item": "create:brass_casing"
+    }
+  },
+  "result": {
+    "id": "create_up_and_away:flight_protocol_charging_field_generator",
+    "count": 1
+  }
+}

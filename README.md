@@ -53,18 +53,20 @@ Create: Aeronautics 1.3.2 + Aeronautics-required Sable.
 
 ## 已编写的功能
 
-| 组件 | 设定 | 主要文件 |
-|---|---|---|
-| 下界合金粉末 | 2% 粉末 / 98% 原锭，互斥结果、免疫火焰 | `mixin/CrushingRollMixin.java` |
-| 悬浮核心 | 注液2次、冲压2次、机械手装齿轮；进度条/下一步；反重力 | `IncompleteCoreItem.java`, `CommonEvents.java` |
-| 溜槽行为 | 无鼓风机时核心尝试上行 | `mixin/ChuteBuoyancyMixin.java` |
-| 扭簧 | 三块竖直铜板 | `recipe/torsion_spring.json` |
-| 勾鞋 | 1 护甲、不可损坏 | `ModRegistry.java` |
-| 铁丝网 | 任何人均可站在上面；勾鞋提供锚定并限制跳跃 | `WireMeshBlock.java` |
+| 组件 | 设定                                                         | 主要文件 |
+|---|------------------------------------------------------------|---|
+| 下界合金粉末 | 2% 粉末 / 98% 原锭，互斥结果、免疫火焰                                   | `mixin/CrushingRollMixin.java` |
+| 悬浮核心 | 注液2次、冲压2次、机械手装齿轮；进度条/下一步；反重力                               | `IncompleteCoreItem.java`, `CommonEvents.java` |
+| 溜槽行为 | 无鼓风机时核心尝试上行                                                | `mixin/ChuteBuoyancyMixin.java` |
+| 扭簧 | 三块竖直铜板                                                     | `recipe/torsion_spring.json` |
+| 勾鞋 | 1 护甲、不可损坏                                                  | `ModRegistry.java` |
+| 铁丝网 | 任何人均可站在上面；勾鞋提供锚定并限制跳跃                                      | `WireMeshBlock.java` |
 | 扭簧马达 | 额定 256 RPM / 4096 SU，15 分钟充满；红石输出 64 RPM / 1024 SU，持续 1 小时 | `SpringMotorBlockEntity.java` |
-| 飞行服装 | 机械动力合成；免火；带有穿戴贴图；Alt+F 飞行 1 小时 | `FlightSystem.java`, `ClientKeyAndHud.java` |
-| 飞行服传动轴挂架（原充能座 ID） | 飞行服右键 Create 原版轴，物品可见并按实际转速充能，空手右键取回并恢复原轴 | `FlightDockBlockEntity.java` |
-| 兼容 | Create recipe data (JEI 显示), 工程师护目镜, Jade 可选进度条, Ponder W | `UpAndAwayPonder.java` |
+| 飞行服装 | 机械动力合成；免火；带有穿戴贴图；Alt+F 飞行 1 小时                             | `FlightSystem.java`, `ClientKeyAndHud.java` |
+| 飞行服传动轴挂架（原充能座 ID） | 飞行服右键 Create 原版轴，物品可见并按实际转速充能，空手右键取回并恢复原轴                  | `FlightDockBlockEntity.java` |
+| 协议充电场发生器 | 至少 256 RPM以启用，消耗 8 SU/RPM；覆盖所在 1×1 区块                      | `FlightProtocolChargingFieldGeneratorBlockEntity.java` |
+| 优化的协议充电场发生器 | 至少 256 RPM以启用，消耗 32 SU/RPM；覆盖以所在区块为中心的 3×3 区块，能够双倍速度充电     | `FlightProtocolChargingFieldGeneratorBlockEntity.java` |
+| 兼容 | Create recipe data (JEI 显示), 工程师护目镜, Jade 可选进度条, Ponder W  | `UpAndAwayPonder.java` |
 
 注：材质太丑了，正在尝试重绘！！
 

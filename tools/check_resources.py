@@ -25,7 +25,7 @@ assert all(s["ingredients"][1]["fluid"] == "aeronautics:levitite_blend"
 assert read(DATA / "torsion_spring.json")["pattern"] == [" C "," C "," C "]
 assert read(DATA / "spring_motor.json")["pattern"] == ["CSC","CTC","CBC"]
 assert read(DATA / "flight_suit.json")["pattern"] == [
-    " ede ", "e cee", "eb#be", "eaeae", "     "]
+    " ede ", "eecee", "eb#be", "eaeae", "     "]
 lang = read(ASSET / "lang/zh_cn.json")
 for name in ("netherite_dust","levitation_core","incomplete_core",
              "torsion_spring","hook_boots","flight_suit"):

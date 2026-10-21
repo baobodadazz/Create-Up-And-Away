@@ -39,6 +39,8 @@ public final class UpAndAway {
             BlockStressValues.RPM.register(ModRegistry.SPRING_MOTOR.get(),
                     new BlockStressValues.GeneratedRpm(64, false));
             BlockStressValues.IMPACTS.register(ModRegistry.FLIGHT_DOCK.get(), () -> 8.0D);
+            BlockStressValues.IMPACTS.register(ModRegistry.FLIGHT_PROTOCOL_CHARGING_FIELD_GENERATOR.get(), () -> 8.0D);
+            BlockStressValues.IMPACTS.register(ModRegistry.OPTIMIZED_FLIGHT_PROTOCOL_CHARGING_FIELD_GENERATOR.get(), () -> 32.0D);
         });
     }
 }

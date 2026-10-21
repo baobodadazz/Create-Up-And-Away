@@ -34,5 +34,11 @@
   "tooltip.create_up_and_away.core_deploying": "Next: Deployer attaching a Cogwheel",
   "tooltip.create_up_and_away.motor_charge": "Spring energy: %s%%",
   "jade.create_up_and_away.motor": "Spring energy: %s%%",
-  "jade.create_up_and_away.suit": "Flight suit energy: %s%%"
+  "jade.create_up_and_away.suit": "Flight suit energy: %s%%",
+  "block.create_up_and_away.flight_protocol_charging_field_generator": "Flight Protocol Charging Field Generator",
+  "goggles.create_up_and_away.flight_protocol_charging_field_generator_inactive": "Field inactive: requires at least 256 RPM and sufficient stress capacity",
+  "goggles.create_up_and_away.flight_protocol_charging_field_generator_range": "Coverage: %s x %s chunks",
+  "goggles.create_up_and_away.flight_protocol_charging_field_generator_input": "Top input: 8 SU/RPM; requires 256 RPM; 1x1 chunk; worn suits only",
+  "block.create_up_and_away.optimized_flight_protocol_charging_field_generator": "Optimized Flight Protocol Charging Field Generator",
+  "goggles.create_up_and_away.optimized_flight_protocol_charging_field_generator_input": "Top input: 32 SU/RPM; requires 256 RPM; 3x3 chunks; worn suits only"
 }

@@ -4,6 +4,7 @@ import com.simibubi.create.content.kinetics.base.SingleAxisRotatingVisual;
 import com.upandaway.createupandaway.ModRegistry;
 import com.upandaway.createupandaway.SpringMotorBlockEntity;
 import com.upandaway.createupandaway.FlightDockBlockEntity;
+import com.upandaway.createupandaway.FlightProtocolChargingFieldGeneratorBlockEntity;
 import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
@@ -29,6 +30,9 @@ public final class ClientMachineRenderers {
         event.registerBlockEntityRenderer(
                 (BlockEntityType<FlightDockBlockEntity>) ModRegistry.DOCK_BE.get(),
                 FlightSuitShaftRenderer::new);
+        event.registerBlockEntityRenderer(
+                (BlockEntityType<FlightProtocolChargingFieldGeneratorBlockEntity>) ModRegistry.FLIGHT_PROTOCOL_CHARGING_FIELD_GENERATOR_BE.get(),
+                MachineShaftRenderer::new);
     }
 
     @SuppressWarnings("unchecked")
@@ -38,6 +42,11 @@ public final class ClientMachineRenderers {
         // double-rendering while keeping the normal renderer as a fallback.
         SimpleBlockEntityVisualizer.builder(
                 (BlockEntityType<SpringMotorBlockEntity>) ModRegistry.MOTOR_BE.get())
+                .factory(SingleAxisRotatingVisual::shaft)
+                .skipVanillaRender(be -> true)
+                .apply();
+        SimpleBlockEntityVisualizer.builder(
+                (BlockEntityType<FlightProtocolChargingFieldGeneratorBlockEntity>) ModRegistry.FLIGHT_PROTOCOL_CHARGING_FIELD_GENERATOR_BE.get())
                 .factory(SingleAxisRotatingVisual::shaft)
                 .skipVanillaRender(be -> true)
                 .apply();

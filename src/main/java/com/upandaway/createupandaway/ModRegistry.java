@@ -41,6 +41,12 @@ public final class ModRegistry {
     public static final Supplier<Block> FLIGHT_DOCK = BLOCKS.register("flight_dock",
             () -> new FlightDockBlock(Block.Properties.of().strength(4.0f)
                     .sound(SoundType.METAL).noOcclusion()));
+    public static final Supplier<Block> FLIGHT_PROTOCOL_CHARGING_FIELD_GENERATOR = BLOCKS.register("flight_protocol_charging_field_generator",
+            () -> new FlightProtocolChargingFieldGeneratorBlock(Block.Properties.of().strength(4.0f)
+                    .sound(SoundType.METAL).noOcclusion()));
+    public static final Supplier<Block> OPTIMIZED_FLIGHT_PROTOCOL_CHARGING_FIELD_GENERATOR = BLOCKS.register("optimized_flight_protocol_charging_field_generator",
+            () -> new FlightProtocolChargingFieldGeneratorBlock(Block.Properties.of().strength(4.0f)
+                    .sound(SoundType.METAL).noOcclusion()));
 
     public static final Holder<ArmorMaterial> HOOK_MATERIAL = ARMOR_MATERIALS.register("hook",
             () -> new ArmorMaterial(defense(0, 0, 0, 1), 9,
@@ -74,11 +80,18 @@ public final class ModRegistry {
             () -> new ChargedBlockItem(SPRING_MOTOR.get(), new Item.Properties().stacksTo(1)));
     public static final Supplier<Item> FLIGHT_DOCK_ITEM = ITEMS.register("flight_dock",
             () -> new BlockItem(FLIGHT_DOCK.get(), new Item.Properties()));
+    public static final Supplier<Item> FLIGHT_PROTOCOL_CHARGING_FIELD_GENERATOR_ITEM = ITEMS.register("flight_protocol_charging_field_generator",
+            () -> new BlockItem(FLIGHT_PROTOCOL_CHARGING_FIELD_GENERATOR.get(), new Item.Properties()));
+    public static final Supplier<Item> OPTIMIZED_FLIGHT_PROTOCOL_CHARGING_FIELD_GENERATOR_ITEM = ITEMS.register("optimized_flight_protocol_charging_field_generator",
+            () -> new BlockItem(OPTIMIZED_FLIGHT_PROTOCOL_CHARGING_FIELD_GENERATOR.get(), new Item.Properties()));
 
     public static final Supplier<BlockEntityType<?>> MOTOR_BE = BLOCK_ENTITIES.register("spring_motor",
             () -> BlockEntityType.Builder.of(SpringMotorBlockEntity::new, SPRING_MOTOR.get()).build(null));
     public static final Supplier<BlockEntityType<?>> DOCK_BE = BLOCK_ENTITIES.register("flight_dock",
             () -> BlockEntityType.Builder.of(FlightDockBlockEntity::new, FLIGHT_DOCK.get()).build(null));
+    public static final Supplier<BlockEntityType<?>> FLIGHT_PROTOCOL_CHARGING_FIELD_GENERATOR_BE = BLOCK_ENTITIES.register("flight_protocol_charging_field_generator",
+            () -> BlockEntityType.Builder.of(FlightProtocolChargingFieldGeneratorBlockEntity::new,
+                    FLIGHT_PROTOCOL_CHARGING_FIELD_GENERATOR.get(), OPTIMIZED_FLIGHT_PROTOCOL_CHARGING_FIELD_GENERATOR.get()).build(null));
 
     public static final Supplier<CreativeModeTab> TAB = TABS.register("main", () ->
             CreativeModeTab.builder()
@@ -94,6 +107,8 @@ public final class ModRegistry {
                         out.accept(SPRING_MOTOR_ITEM.get());
                         out.accept(FLIGHT_SUIT.get());
                         out.accept(FLIGHT_DOCK_ITEM.get());
+                        out.accept(FLIGHT_PROTOCOL_CHARGING_FIELD_GENERATOR_ITEM.get());
+                        out.accept(OPTIMIZED_FLIGHT_PROTOCOL_CHARGING_FIELD_GENERATOR_ITEM.get());
                     }).build());
 
     private static Map<ArmorItem.Type, Integer> defense(int head, int legs, int chest, int feet) {
