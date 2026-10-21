@@ -1,0 +1,85 @@
+CREATE: UP AND AWAY — NONCOMMERCIAL SHARE-ALIKE SOURCE LICENSE
+Version 1.0 (2026)
+
+Copyright (c) 2026 Create: Up and Away Contributors
+All rights reserved except as expressly licensed below.
+
+IMPORTANT: This is a custom source-available license, NOT an OSI-approved
+open-source license, and NOT GPL. Read all conditions before using the Work.
+
+1. DEFINITIONS
+"Work" means the original Create: Up and Away project materials that the
+licensor has the legal right to license, including source code, binaries,
+original textures, documentation, and any included original project assets.
+"Modification" means a derivative or adapted version of the Work.
+"Distribute" means to provide copies of the Work or a Modification to other
+people, publicly or privately, in source or object form.
+"Commercial Use" means using the Work or a Modification primarily for
+commercial advantage or monetary compensation, including selling, licensing
+for a fee, distributing through paid access, paid commissions or services,
+advertising-supported distribution, or incorporating it into a commercial
+product or paid service.
+
+2. NONCOMMERCIAL PERMISSION
+Subject to these terms, the licensor grants you a worldwide, royalty-free,
+non-exclusive, non-transferable license to use, copy, study, modify, build,
+and Distribute the Work and Modifications for Noncommercial purposes only.
+
+3. NO COMMERCIAL USE
+Commercial Use is NOT permitted without separate prior written permission
+from the copyright holders of the relevant materials. In particular, you
+must not sell the Work or Modifications, charge for access, bundle them in
+paid products or services, or offer paid distribution or commercial services
+using them. Permission for commercial uses is outside this License.
+
+4. SHARE-ALIKE AND SOURCE AVAILABILITY
+If you Distribute a Modification, you MUST:
+(a) license the entire Modification that you are authorized to license
+    under these same license terms, without adding further restrictions;
+(b) provide its complete corresponding human-readable source code, including
+    source files and build instructions sufficient to rebuild the distributed
+    version, at no additional charge;
+(c) retain this LICENSE text and existing copyright/attribution notices;
+(d) prominently mark your modifications and their date; and
+(e) make the corresponding source available together with the distribution,
+    or through a publicly accessible, no-fee URL valid for at least as long
+    as you make that version available.
+Distributing unmodified binaries also requires supplying their corresponding
+source and retaining this License and attribution notices. Merely modifying
+or using the Work privately does not obligate you to publish source.
+
+5. NO ADDITIONAL RESTRICTIONS
+You may not impose terms or technical measures that prevent recipients from
+exercising the noncommercial rights granted under this License. You may not
+sublicense the Work or a Modification under a more permissive or differently
+restrictive license.
+
+6. THIRD-PARTY MATERIALS
+This License grants no rights in Minecraft, Create, Create: Aeronautics,
+NeoForge, or any third-party material. Such materials remain subject to
+their own licenses and terms. Contributors may grant rights only to material
+they own or are authorized to license.
+
+7. PATENTS, TRADEMARKS AND OTHER RIGHTS
+No trademark rights are granted. No patent license is granted except to the
+extent necessarily implied by applicable law. The licensor reserves all
+rights not expressly granted by this License.
+
+8. TERMINATION
+Your rights under this License terminate automatically upon a violation.
+If the violation is fully cured within 30 days after you first become aware
+of it, your license is reinstated on a provisional basis unless and until
+the copyright holder explicitly terminates it for that violation.
+Termination does not cancel rights of recipients who remain compliant.
+
+9. DISCLAIMER; LIMITATION OF LIABILITY
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE
+COPYRIGHT HOLDERS SHALL NOT BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY ARISING FROM USE OR DISTRIBUTION OF THE WORK.
+
+10. PRIOR LICENSED VERSIONS
+This License applies to versions released by authorized rights holders
+under this License. It does not retroactively revoke permissions validly
+granted for earlier versions under other licenses (including MIT).

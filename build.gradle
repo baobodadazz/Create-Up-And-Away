@@ -1,0 +1,74 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+    id 'maven-publish'
+}
+group = project.mod_group_id
+version = project.mod_version
+base { archivesName = project.mod_id + '-neoforge-1.21.1' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.createmod.net' }
+    maven { url = 'https://maven.tterrag.com' }
+    maven { url = 'https://maven.ithundxr.dev/snapshots' }
+    maven { url = 'https://maven.blamejared.com' }
+    // Aeronautics / Sable 官方 Modrinth Maven 发布坐标
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+neoForge {
+    version = project.neo_version
+    runs {
+        client { client() }
+        server { server(); programArgument '--nogui' }
+    }
+    mods {
+        create_up_and_away { sourceSet(sourceSets.main) }
+    }
+}
+configurations { runtimeClasspath.extendsFrom localRuntime }
+dependencies {
+    implementation("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") {
+        transitive = false
+    }
+    implementation("net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${minecraft_version}")
+    compileOnly("dev.engine-room.flywheel:flywheel-neoforge-api-${minecraft_version}:${flywheel_version}")
+    runtimeOnly("dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}")
+    implementation("com.tterrag.registrate:Registrate:${registrate_version}")
+
+    // Jade is OPTIONAL at runtime; load only its API for the tooltip integration.
+    compileOnly("maven.modrinth:jade:VGRMP69T") { transitive = false }
+
+    // Aeronautics 1.3.2 (MC 1.21.1 / NeoForge):
+    // compileOnly: provides its API to compileJava.
+    // localRuntime: loads the full mod during runClient and runServer.
+    // Neither dependency is copied into our distributed addon JAR.
+    compileOnly("maven.modrinth:oWaK0Q19:${aeronautics_modrinth_id}") {
+        transitive = false
+    }
+    localRuntime("maven.modrinth:oWaK0Q19:${aeronautics_modrinth_id}") {
+        transitive = false
+    }
+
+    // Aeronautics requires Sable 2.x at runtime.
+    // Modrinth Maven does not provide reliable transitive dependencies.
+    compileOnly("maven.modrinth:T9PomCSv:${sable_modrinth_id}") {
+        transitive = false
+    }
+    localRuntime("maven.modrinth:T9PomCSv:${sable_modrinth_id}") {
+        transitive = false
+    }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.withType(Jar).configureEach {
+    manifest.attributes(['Specification-Title': project.mod_name,
+                         'Implementation-Version': project.version])
+}

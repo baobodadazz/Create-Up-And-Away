@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "axis=x,mounted=false": {
+      "model": "create_up_and_away:block/flight_dock"
+    },
+    "axis=x,mounted=true": {
+      "model": "create_up_and_away:block/empty"
+    },
+    "axis=y,mounted=false": {
+      "model": "create_up_and_away:block/flight_dock"
+    },
+    "axis=y,mounted=true": {
+      "model": "create_up_and_away:block/empty"
+    },
+    "axis=z,mounted=false": {
+      "model": "create_up_and_away:block/flight_dock"
+    },
+    "axis=z,mounted=true": {
+      "model": "create_up_and_away:block/empty"
+    }
+  }
+}

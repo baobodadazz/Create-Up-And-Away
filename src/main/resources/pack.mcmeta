@@ -1,0 +1,10 @@
+{
+  "pack": {
+    "pack_format": 34,
+    "supported_formats": [
+      34,
+      48
+    ],
+    "description": "Create: Up and Away (MC 1.21.1 assets & recipes)"
+  }
+}

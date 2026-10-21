@@ -1,0 +1,95 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "create_up_and_away:netherite_dust"
+  },
+  "transitional_item": {
+    "id": "create_up_and_away:incomplete_core"
+  },
+  "sequence": [
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "create_up_and_away:incomplete_core"
+        },
+        {
+          "type": "neoforge:single",
+          "amount": 250,
+          "fluid": "aeronautics:levitite_blend"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_up_and_away:incomplete_core"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "create_up_and_away:incomplete_core"
+        },
+        {
+          "type": "neoforge:single",
+          "amount": 250,
+          "fluid": "aeronautics:levitite_blend"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_up_and_away:incomplete_core"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "create_up_and_away:incomplete_core"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_up_and_away:incomplete_core"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "create_up_and_away:incomplete_core"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_up_and_away:incomplete_core"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_up_and_away:incomplete_core"
+        },
+        {
+          "item": "create:cogwheel"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_up_and_away:incomplete_core"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "create_up_and_away:levitation_core"
+    }
+  ],
+  "loops": 1
+}

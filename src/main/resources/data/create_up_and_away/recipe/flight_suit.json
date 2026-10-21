@@ -1,0 +1,36 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    " ede ",
+    "eecee",
+    "eb#be",
+    "eaeae",
+    "     "
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "b": {
+      "item": "create:precision_mechanism"
+    },
+    "c": {
+      "item": "create_up_and_away:torsion_spring"
+    },
+    "d": {
+      "item": "create:shaft"
+    },
+    "e": {
+      "item": "create:brass_sheet"
+    },
+    "#": {
+      "item": "create_up_and_away:levitation_core"
+    }
+  },
+  "result": {
+    "id": "create_up_and_away:flight_suit",
+    "count": 1
+  }
+}

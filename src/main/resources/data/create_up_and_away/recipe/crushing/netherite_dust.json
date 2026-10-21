@@ -1,0 +1,19 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:netherite_ingot"
+    }
+  ],
+  "processing_time": 400,
+  "results": [
+    {
+      "id": "create_up_and_away:netherite_dust",
+      "chance": 0.02
+    },
+    {
+      "id": "minecraft:netherite_ingot",
+      "chance": 0.98
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "create_up_and_away:block/wire_mesh"
+    }
+  }
+}

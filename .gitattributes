@@ -1,0 +1,38 @@
+# Normalize line endings across Windows/macOS/Linux.
+* text=auto
+
+# Source and resource files use LF in Git and working trees.
+*.java       text eol=lf
+*.gradle     text eol=lf
+*.properties text eol=lf
+*.json       text eol=lf
+*.mcmeta     text eol=lf
+*.toml       text eol=lf
+*.yml        text eol=lf
+*.yaml       text eol=lf
+*.md         text eol=lf
+*.py         text eol=lf
+*.sh         text eol=lf
+gradlew      text eol=lf
+.gitignore   text eol=lf
+.gitattributes text eol=lf
+
+# Windows wrapper scripts use CRLF.
+*.bat        text eol=crlf
+*.cmd        text eol=crlf
+
+# Never normalize binary assets or distributed archives.
+*.png        binary
+*.jpg        binary
+*.jpeg       binary
+*.gif        binary
+*.webp       binary
+*.ico        binary
+*.ogg        binary
+*.mp3        binary
+*.wav        binary
+*.jar        binary
+*.zip        binary
+*.nbt        binary
+*.schem      binary
+*.pdf        binary

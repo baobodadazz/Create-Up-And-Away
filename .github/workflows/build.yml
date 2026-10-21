@@ -1,0 +1,87 @@
+name: Build and Publish Release JAR
+
+on:
+  release:
+    types: [published]
+
+# GitHub CLI requires this to attach the compiled JAR to the Release.
+permissions:
+  contents: write
+
+# Avoid simultaneous uploads to the same release when re-running jobs.
+concurrency:
+  group: release-${{ github.event.release.tag_name }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    name: Compile NeoForge mod and upload JAR
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out release tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+          persist-credentials: false
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      # This repository currently does not include a Gradle wrapper.
+      - name: Set up Gradle 8.14.5
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.5  '
+
+      - name: Verify release tag matches mod_version
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          mod_version="$(awk -F= '/^mod_version=/{print $2; exit}' gradle.properties | tr -d '\r')"
+          if [[ -z "$mod_version" ]]; then
+            echo "::error::mod_version not found in gradle.properties"
+            exit 1
+          fi
+          if [[ "$RELEASE_TAG" != "$mod_version" && "$RELEASE_TAG" != "v$mod_version" ]]; then
+            echo "::error::Release tag '$RELEASE_TAG' must match mod_version '$mod_version' (or v$mod_version)."
+            exit 1
+          fi
+          echo "Building version $mod_version"
+
+      - name: Build release JAR
+        run: gradle clean build --no-daemon --stacktrace
+
+      - name: Select compiled mod JAR
+        id: mod_jar
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          candidates=()
+          for file in build/libs/*.jar; do
+            case "$file" in
+              *-sources.jar|*-javadoc.jar|*-plain.jar) ;;
+              *) candidates+=("$file") ;;
+            esac
+          done
+          if [[ ${#candidates[@]} -ne 1 ]]; then
+            echo "::error::Expected exactly one release mod JAR; found ${#candidates[@]}."
+            find build/libs -maxdepth 1 -type f -print || true
+            exit 1
+          fi
+          echo "jar_path=${candidates[0]}" >> "$GITHUB_OUTPUT"
+          echo "Release asset: ${candidates[0]}"
+
+      - name: Upload JAR to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          JAR_PATH: ${{ steps.mod_jar.outputs.jar_path }}
+        run: gh release upload "$RELEASE_TAG" "$JAR_PATH" --clobber

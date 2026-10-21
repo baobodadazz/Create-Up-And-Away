@@ -1,0 +1,51 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="Create Up and Away Noncommercial Share-Alike License 1.0"
+
+[[mods]]
+modId="create_up_and_away"
+version="0.0.1-beta"
+displayName="Create: Up and Away"
+authors="Create: Up and Away Contributors"
+description='''
+Create 6 and Create Aeronautics expansion: levitation cores, charged spring
+motors, magnetic hook shoes, protective mesh, and a powered flight suit.
+'''
+
+[[mixins]]
+config="create_up_and_away.mixins.json"
+
+[[dependencies.create_up_and_away]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.219,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.create_up_and_away]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.create_up_and_away]]
+modId="create"
+type="required"
+versionRange="[6.0.10,6.1.0)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.create_up_and_away]]
+modId="aeronautics"
+type="required"
+versionRange="[1.3.2,2.0.0)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.create_up_and_away]]
+modId="sable"
+type="required"
+versionRange="[2.0.0,3.0.0)"
+ordering="AFTER"
+side="BOTH"

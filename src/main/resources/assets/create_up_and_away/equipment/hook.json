@@ -1,0 +1,9 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "create_up_and_away:hook"
+      }
+    ]
+  }
+}

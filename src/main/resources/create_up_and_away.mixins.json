@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.upandaway.createupandaway.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "CrushingRollMixin",
+    "ChuteBuoyancyMixin"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
