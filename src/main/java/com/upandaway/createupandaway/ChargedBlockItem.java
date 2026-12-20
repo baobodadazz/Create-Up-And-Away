@@ -15,5 +15,6 @@ public final class ChargedBlockItem extends BlockItem {
     @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, context, tooltip, flag);
         tooltip.add(Component.translatable("tooltip.create_up_and_away.motor_charge", EnergyData.percent(EnergyData.get(stack))));
+        tooltip.add(Component.translatable("tooltip.create_up_and_away.wind"));
     }
 }

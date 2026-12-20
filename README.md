@@ -1,5 +1,21 @@
 # Create: Up and Away / 机械动力：直上云霄
 
+> **修改版 0.0.2-beta · 2026-12-20**  
+> 本版重做扭簧、扭簧马达、飞行服与充能架的模型、材质及交互，补齐 1.21.1 穿戴贴图，修复马达掉落，补入 Gradle Wrapper。沿用原项目许可证。
+
+![直接从物品模型绘制的预览](docs/models.png)
+
+### 试用方法
+
+- 放置扭簧或扭簧马达。顶部钢轴是唯一接口。无红石时输入动力上弦，转速正负均可。普通扭簧消耗 8 SU/RPM，加强马达消耗 16 SU/RPM。256 RPM 下均需 15 分钟充满。
+- 顶端连接齿轮箱或传动轴，在动力源支路装离合器，负载接在离合器与扭簧之间。先断开动力源，再给扭簧红石信号。任意非零储能即可输出 64 RPM，普通版 512 SU，马达 1024 SU。撤销红石暂停，过载或仍被外部驱动时不扣能。空转消耗能量。生存模式挖回保留整单位储能，作为合成材料消耗时不会转移能量。
+- 飞行服右键地面或竖轴底面放置，亦可右键空充能架装入。上方接入有动力的竖轴，消耗 8 SU/RPM。256 RPM 下约 20 秒充满，充满瞬间响一次。空手右键取回，手持对空右键穿戴，Alt+F 切换飞行权限，双击跳跃起飞。旧版挂在轴上的服装仍可取回，保留原轴。
+- 更新旧世界前先备份，旧版扭簧已改为单件储能物品，请先拆分成单件。建议新世界分别测试半充、过载、停转、挖回、存档重载、客户端重连和充满只响一次。
+
+### 验证范围
+
+Java 21 直接编译全部源码通过，已检查资源引用、配方结构、掉落配置与能量计算。测试环境无法解析 Gradle 的 Foojay 插件，未验证完整 Gradle 构建、游戏实际渲染、多人同步或模组联动。测试 JAR 由编译产物与资源直接打包。正常构建后运行 `java -ea -cp build/classes/java/main tools/EnergyCheck.java` 可复测能量公式。
+
 **Target:** Minecraft Java 1.21.1 + NeoForge 21.1.228+ + Create 6.0.10 +
 Create: Aeronautics 1.3.2 + Aeronautics-required Sable.
 
@@ -11,13 +27,13 @@ Create: Aeronautics 1.3.2 + Aeronautics-required Sable.
 ![Create](https://img.shields.io/badge/Create-6.0.10-E5A75B?style=for-the-badge)
 ![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Aeronautics](https://img.shields.io/badge/Create%20Aeronautics-1.3.2-608CB5?style=flat-square)
-![Gradle](https://img.shields.io/badge/Gradle-8.10.2-02303A?style=flat-square&logo=gradle&logoColor=white)
+![Gradle](https://img.shields.io/badge/Gradle-8.14.3-02303A?style=flat-square&logo=gradle&logoColor=white)
 ![Jade](https://img.shields.io/badge/Jade-Optional-51A351?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-Java%20Edition-blue?style=flat-square)
 
 ### 📦 Version
 
-![Version](https://img.shields.io/badge/Version-v0.0.1beta-blue?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-v0.0.2beta-blue?style=for-the-badge)
 ![Development](https://img.shields.io/badge/Status-Experimental-orange?style=for-the-badge)
 ![Testing](https://img.shields.io/badge/Testing-In%20Progress-yellow?style=for-the-badge)
 
@@ -58,24 +74,24 @@ Create: Aeronautics 1.3.2 + Aeronautics-required Sable.
 | 下界合金粉末 | 2% 粉末 / 98% 原锭，互斥结果、免疫火焰 | `mixin/CrushingRollMixin.java` |
 | 悬浮核心 | 注液2次、冲压2次、机械手装齿轮；进度条/下一步；反重力 | `IncompleteCoreItem.java`, `CommonEvents.java` |
 | 溜槽行为 | 无鼓风机时核心尝试上行 | `mixin/ChuteBuoyancyMixin.java` |
-| 扭簧 | 三块竖直铜板 | `recipe/torsion_spring.json` |
+| 扭簧 | 三块竖直铜板，放置后由顶部接轴，64 RPM 时输出 512 SU | `recipe/torsion_spring.json` |
 | 勾鞋 | 1 护甲、不可损坏 | `ModRegistry.java` |
 | 铁丝网 | 任何人均可站在上面；勾鞋提供锚定并限制跳跃 | `WireMeshBlock.java` |
 | 扭簧马达 | 额定 256 RPM / 4096 SU，15 分钟充满；红石输出 64 RPM / 1024 SU，持续 1 小时 | `SpringMotorBlockEntity.java` |
 | 飞行服装 | 机械动力合成；免火；带有穿戴贴图；Alt+F 飞行 1 小时 | `FlightSystem.java`, `ClientKeyAndHud.java` |
-| 飞行服传动轴挂架（原充能座 ID） | 飞行服右键 Create 原版轴，物品可见并按实际转速充能，空手右键取回并恢复原轴 | `FlightDockBlockEntity.java` |
+| 飞行服充能架 | 飞行服可直接放置或装入充能架，空手右键取回 | `FlightDockBlockEntity.java` |
 | 兼容 | Create recipe data (JEI 显示), 工程师护目镜, Jade 可选进度条, Ponder W | `UpAndAwayPonder.java` |
 
-注：材质太丑了，正在尝试重绘！！
+模型与像素材质已预生成。使用 Node.js 18+ 执行 `node tools/art.mjs` 可重新生成。
 
-## 本地构建（有网络连接时）
+## 本地构建
 
-先安装 Java 21 和 Gradle 8.14.5+。Gradle 首次执行需要联网下载
+先安装 JDK 21，使用项目自带 Gradle Wrapper。Windows 请用 gradlew.bat。Gradle 首次执行需要联网下载
 NeoForge/MC/Create/Ponder/Flywheel/Registrate 相关开发依赖。
 
 ```bash
 python tools/check_resources.py
-gradle build --stacktrace --no-daemon
+./gradlew build --stacktrace --no-daemon
 ```
 
 
@@ -87,10 +103,13 @@ gradle build --stacktrace --no-daemon
 3. 新建世界先在创造模式测试 `/give @p create_up_and_away:levitation_core`；
    然后检查粉碎轮的配方查询、工序进度与反重力溜槽。
 4. 合成勾鞋并在铁丝网上测试防上浮。
-5. 以 256 RPM/4096 SU 接通马达顶部，右键 Create 原版传动轴挂上飞行服，观察 Jade/护目镜进度；
+5. 以 256 RPM/4096 SU 接通马达顶部，将飞行服放在另一条竖轴下方，观察 Jade/护目镜进度；
    尝试红石放电及 Alt+F 飞行并观察 HUD。
 6. 多人服测试资源和飞行权限同步，尤其关注 Create 6 与航空学 1.3.2
    的更新所带来的 API 差异。
+
+## 目前的问题以及待实装的功能：
+1. 扭簧和扭簧马达不能破坏和带走，这样不对，不符合我的预期，我希望这应该是一种可以带走的方便能源才对
 
 ## 许可
 

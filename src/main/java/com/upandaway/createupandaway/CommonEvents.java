@@ -1,12 +1,6 @@
 package com.upandaway.createupandaway;
 
 import net.minecraft.core.BlockPos;
-import com.simibubi.create.AllBlocks;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -21,30 +15,6 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 public final class CommonEvents {
-    /** Swap the occupied Create shaft for a kinetic-equivalent temporary suit mount.
-     * Its original axis and connections remain; extracting replaces it with a shaft. */
-    @SubscribeEvent
-    public static void onShaftRightClick(PlayerInteractEvent.RightClickBlock event) {
-        if (event.getHand() != InteractionHand.MAIN_HAND) return;
-        ItemStack held = event.getEntity().getItemInHand(event.getHand());
-        if (!held.is(ModRegistry.FLIGHT_SUIT.get())) return;
-        var level = event.getLevel();
-        BlockPos pos = event.getPos();
-        var current = level.getBlockState(pos);
-        if (!current.is(AllBlocks.SHAFT.get())) return;
-        event.setCanceled(true);
-        event.setCancellationResult(InteractionResult.SUCCESS);
-        if (level.isClientSide()) return;
-        var newState = ModRegistry.FLIGHT_DOCK.get().defaultBlockState()
-                .setValue(FlightDockBlock.MOUNTED, true)
-                .setValue(FlightDockBlock.AXIS, current.getValue(BlockStateProperties.AXIS));
-        if (level.setBlock(pos, newState, Block.UPDATE_ALL)
-                && level.getBlockEntity(pos) instanceof FlightDockBlockEntity dock) {
-            dock.insert(held.copyWithCount(1));
-            if (!event.getEntity().isCreative()) held.shrink(1);
-        }
-    }
-
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;

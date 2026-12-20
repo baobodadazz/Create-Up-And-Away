@@ -4,7 +4,7 @@
       "model": "create_up_and_away:block/spring_motor"
     },
     "powered=true": {
-      "model": "create_up_and_away:block/spring_motor"
+      "model": "create_up_and_away:block/spring_motor_on"
     }
   }
 }

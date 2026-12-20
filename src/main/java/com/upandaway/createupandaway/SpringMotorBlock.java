@@ -3,6 +3,10 @@ package com.upandaway.createupandaway;
 import com.simibubi.create.content.kinetics.base.KineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -19,6 +23,15 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 /** Top shaft accepts rotation for charging, or outputs it when redstone powered. */
 public final class SpringMotorBlock extends KineticBlock implements IBE<SpringMotorBlockEntity> {
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
+
+    private static final VoxelShape PORT = Block.box(6, 13, 6, 10, 16, 10);
+    private static final VoxelShape COIL = Shapes.or(PORT, Block.box(3, 0, 3, 13, 13, 13));
+    private static final VoxelShape FRAME = Shapes.or(COIL, Block.box(1, 0, 1, 15, 4, 15),
+            Block.box(2, 4, 2, 14, 12, 14));
+
+    @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return state.is(ModRegistry.SPRING.get()) ? COIL : FRAME;
+    }
 
     public SpringMotorBlock(Properties properties) {
         super(properties);
@@ -82,7 +95,7 @@ public final class SpringMotorBlock extends KineticBlock implements IBE<SpringMo
                 params.getOptionalParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.BLOCK_ENTITY);
         if (be instanceof SpringMotorBlockEntity motor) {
             for (ItemStack stack : result) {
-                if (stack.is(ModRegistry.SPRING_MOTOR_ITEM.get())) EnergyData.set(stack, motor.getCharge());
+                if (stack.is(asItem())) EnergyData.set(stack, motor.getCharge());
             }
         }
         return result;

@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.state.BlockState;
 import java.util.List;
 
-/** Charge at 16 SU/RPM (4096 SU at 256 RPM) for 15 minutes. Output for 72,000 ticks. */
+/** Charge at 8 or 16 SU/RPM for 15 minutes. Output for 72,000 ticks. */
 public final class SpringMotorBlockEntity extends GeneratingKineticBlockEntity {
     private int charge = 0;
     private int chargeRemainder = 0;
@@ -37,18 +37,21 @@ public final class SpringMotorBlockEntity extends GeneratingKineticBlockEntity {
                 && getBlockState().getValue(SpringMotorBlock.POWERED);
     }
 
+    private boolean bare() { return getBlockState().is(ModRegistry.SPRING.get()); }
+    private float rating() { return bare() ? 8f : 16f; }
+
     @Override public float getGeneratedSpeed() {
-        return powered() && charge > 0 ? 64f : 0f;
+        return powered() && charge > 0 && !hasSource() ? 64f : 0f;
     }
 
     @Override public float calculateStressApplied() {
-        // At 256 RPM the input shaft requires 4096 SU of capacity.
-        lastStressApplied = !powered() && charge < EnergyData.FULL ? 16f : 0f;
+        // At 256 RPM the two variants require 2048 or 4096 SU.
+        lastStressApplied = !powered() && charge < EnergyData.FULL ? rating() : 0f;
         return lastStressApplied;
     }
 
     @Override public float calculateAddedStressCapacity() {
-        lastCapacityProvided = getGeneratedSpeed() != 0 ? 16f : 0f;
+        lastCapacityProvided = getGeneratedSpeed() != 0 ? rating() : 0f;
         return lastCapacityProvided;
     }
 
@@ -62,10 +65,13 @@ public final class SpringMotorBlockEntity extends GeneratingKineticBlockEntity {
         if (level == null || level.isClientSide()) return;
         int before = charge;
         if (powered()) {
-            if (charge > 0 && !overStressed) charge = EnergyData.clamp(charge - EnergyData.UNIT_PER_RUNNING_TICK);
+            // Wait for an external drive to disengage before taking over the shaft.
+            if (charge > 0 && !hasSource() && getTheoreticalSpeed() == 0) updateGeneratedRotation();
+            if (charge > 0 && !hasSource() && getSpeed() != 0 && !overStressed) charge = EnergyData.clamp(charge - EnergyData.UNIT_PER_RUNNING_TICK);
         } else if (!overStressed && charge < EnergyData.FULL && Math.abs(getSpeed()) > 0.01f) {
             int[] remainder = {chargeRemainder};
             charge = EnergyData.clamp(charge + EnergyData.chargingUnits(getSpeed(), EnergyData.MOTOR_UNITS_AT_256_RPM, remainder));
+            if (chargeRemainder != remainder[0]) setChanged();
             chargeRemainder = remainder[0];
         }
         if (charge == before) return;
@@ -74,7 +80,7 @@ public final class SpringMotorBlockEntity extends GeneratingKineticBlockEntity {
         if (charge == EnergyData.FULL && hasNetwork())
             getOrCreateNetwork().updateStressFor(this, calculateStressApplied());
         int percent = getChargePercent();
-        if (percent != lastSyncedPercent || level.getGameTime() % 40 == 0) {
+        if (charge == 0 || percent != lastSyncedPercent || level.getGameTime() % 40 == 0) {
             lastSyncedPercent = percent;
             sendData();
         }
@@ -85,9 +91,9 @@ public final class SpringMotorBlockEntity extends GeneratingKineticBlockEntity {
     @Override public boolean addToGoggleTooltip(List<Component> tooltip, boolean sneaking) {
         super.addToGoggleTooltip(tooltip, sneaking);
         tooltip.add(Component.translatable("goggles.create_up_and_away.motor", getChargePercent()));
-        tooltip.add(Component.translatable(powered()
-                ? "goggles.create_up_and_away.motor_output"
-                : "goggles.create_up_and_away.motor_input"));
+        String mode = powered() ? (charge == 0 ? "empty" : hasSource() ? "locked" : "motor_output") : "motor_input";
+        tooltip.add(Component.translatable("goggles.create_up_and_away." + mode,
+                (int) rating(), (int) (rating() * 64)));
         return true;
     }
 

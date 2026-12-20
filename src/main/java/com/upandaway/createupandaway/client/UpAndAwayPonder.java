@@ -56,12 +56,12 @@ public final class UpAndAwayPonder implements PonderPlugin {
         scene.world().setKineticSpeed(util.select().position(2, 2, 2), 256);
         scene.overlay().showText(100)
                 .pointAt(util.vector().centerOf(2, 1, 2))
-                .text("Right-click a Create shaft with the suit to hang it on the shaft.");
+                .text("Place the suit beneath a vertical shaft, or insert it in the dock.");
         scene.idle(105);
         scene.addKeyframe();
         scene.overlay().showText(85)
                 .pointAt(util.vector().topOf(2, 2, 2))
-                .text("Speed controls charge duration. Empty-hand click returns the suit and shaft.");
+                .text("Listen for the chime. Right-click with an empty hand to reclaim the suit.");
         scene.idle(95);
         scene.markAsFinished();
     }

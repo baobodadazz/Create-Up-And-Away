@@ -1,22 +1,23 @@
 {
   "variants": {
-    "axis=x,mounted=false": {
-      "model": "create_up_and_away:block/flight_dock"
-    },
-    "axis=x,mounted=true": {
+    "mounted=true": {
       "model": "create_up_and_away:block/empty"
     },
-    "axis=y,mounted=false": {
-      "model": "create_up_and_away:block/flight_dock"
+    "facing=north,mounted=false": {
+      "model": "create_up_and_away:block/flight_dock",
+      "y": 0
     },
-    "axis=y,mounted=true": {
-      "model": "create_up_and_away:block/empty"
+    "facing=east,mounted=false": {
+      "model": "create_up_and_away:block/flight_dock",
+      "y": 90
     },
-    "axis=z,mounted=false": {
-      "model": "create_up_and_away:block/flight_dock"
+    "facing=south,mounted=false": {
+      "model": "create_up_and_away:block/flight_dock",
+      "y": 180
     },
-    "axis=z,mounted=true": {
-      "model": "create_up_and_away:block/empty"
+    "facing=west,mounted=false": {
+      "model": "create_up_and_away:block/flight_dock",
+      "y": 270
     }
   }
 }

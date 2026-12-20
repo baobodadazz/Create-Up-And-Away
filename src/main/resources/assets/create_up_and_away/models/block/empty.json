@@ -1,1 +1,1 @@
-{"parent": "minecraft:block/block", "textures": {"particle": "create:block/shaft"}}
+{"parent": "minecraft:block/block", "textures": {"particle": "create:block/axis"}}

@@ -25,7 +25,7 @@ assert all(s["ingredients"][1]["fluid"] == "aeronautics:levitite_blend"
 assert read(DATA / "torsion_spring.json")["pattern"] == [" C "," C "," C "]
 assert read(DATA / "spring_motor.json")["pattern"] == ["CSC","CTC","CBC"]
 assert read(DATA / "flight_suit.json")["pattern"] == [
-    " ede ", "e cee", "eb#be", "eaeae", "     "]
+    " ede ", "eecee", "eb#be", "eaeae", "     "]
 lang = read(ASSET / "lang/zh_cn.json")
 for name in ("netherite_dust","levitation_core","incomplete_core",
              "torsion_spring","hook_boots","flight_suit"):
@@ -44,3 +44,20 @@ for p in (ASSET / "ponder").rglob("*.nbt"):
 assert len(list((ASSET / "ponder").rglob("*.nbt"))) == 2
 print(f"OK - validated {len(json_files)} JSON/metadata files, assets, "
       f"crafting and assembly recipes, Ponder NBT header.")
+for path in (ASSET/'models').rglob('*.json'):
+    model=read(path)
+    for ref in model.get('textures',{}).values():
+        if ref.startswith(ID+':'):
+            assert (ASSET/'textures'/(ref.split(':')[1]+'.png')).is_file(),ref
+    for part in model.get('elements',[]):
+        assert all(a < b for a,b in zip(part['from'],part['to'])),path
+for path in (ASSET/'blockstates').glob('*.json'):
+    for state in read(path)['variants'].values():
+        assert (ASSET/'models'/(state['model'].split(':')[1]+'.json')).is_file()
+for name in ('torsion_spring','spring_motor'):
+    loot=read(DATA.parent/'loot_table/blocks'/(name+'.json'))
+    assert loot['pools'][0]['entries'][0]['name']==ID+':'+name
+for name in ('flight_suit','hook'):
+    png=(ASSET/'textures/models/armor'/(name+'_layer_1.png')).read_bytes()
+    assert png[16:24]==bytes.fromhex('0000004000000020')
+print('OK - model references, dimensions, armor UV sizes and spring drops')

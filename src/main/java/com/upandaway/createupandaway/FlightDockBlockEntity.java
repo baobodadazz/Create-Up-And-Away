@@ -58,7 +58,11 @@ public final class FlightDockBlockEntity extends KineticBlockEntity {
         if (next == current) { setChanged(); return; }
         EnergyData.set(suit, next);
         setChanged();
-        if (next == EnergyData.FULL) updateInputStress();
+        if (next == EnergyData.FULL) {
+            updateInputStress();
+            level.playSound(null, worldPosition, net.minecraft.sounds.SoundEvents.EXPERIENCE_ORB_PICKUP,
+                    net.minecraft.sounds.SoundSource.BLOCKS, 0.85f, 1.25f);
+        }
         int newPercent = getChargePercent();
         if (newPercent != lastSyncPercent || level.getGameTime() % 40 == 0 || next == EnergyData.FULL) {
             lastSyncPercent = newPercent;

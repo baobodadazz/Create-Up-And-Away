@@ -31,11 +31,8 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      # This repository currently does not include a Gradle wrapper.
-      - name: Set up Gradle 8.14.5
+      - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.14.5  '
 
       - name: Verify release tag matches mod_version
         shell: bash
@@ -55,7 +52,7 @@ jobs:
           echo "Building version $mod_version"
 
       - name: Build release JAR
-        run: gradle clean build --no-daemon --stacktrace
+        run: ./gradlew clean build --no-daemon --stacktrace
 
       - name: Select compiled mod JAR
         id: mod_jar
