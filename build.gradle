@@ -72,3 +72,14 @@ tasks.withType(Jar).configureEach {
     manifest.attributes(['Specification-Title': project.mod_name,
                          'Implementation-Version': project.version])
 }
+tasks.named('processResources').configure {
+    def replaceProperties = [
+            mod_version: project.mod_version
+    ]
+
+    inputs.properties replaceProperties
+
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand replaceProperties
+    }
+}
