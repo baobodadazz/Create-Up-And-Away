@@ -1,0 +1,6 @@
+{
+  "parent": "create_up_and_away:block/spring_motor",
+  "textures": {
+    "off": "create_up_and_away:block/on"
+  }
+}

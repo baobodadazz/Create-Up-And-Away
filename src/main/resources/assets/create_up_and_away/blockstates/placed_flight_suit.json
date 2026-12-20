@@ -1,0 +1,23 @@
+{
+  "variants": {
+    "mounted=true": {
+      "model": "create_up_and_away:block/empty"
+    },
+    "facing=north,mounted=false": {
+      "model": "create_up_and_away:block/placed_flight_suit",
+      "y": 0
+    },
+    "facing=east,mounted=false": {
+      "model": "create_up_and_away:block/placed_flight_suit",
+      "y": 90
+    },
+    "facing=south,mounted=false": {
+      "model": "create_up_and_away:block/placed_flight_suit",
+      "y": 180
+    },
+    "facing=west,mounted=false": {
+      "model": "create_up_and_away:block/placed_flight_suit",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "create_up_and_away:block/torsion_spring",
+  "textures": {
+    "off": "create_up_and_away:block/on"
+  }
+}
