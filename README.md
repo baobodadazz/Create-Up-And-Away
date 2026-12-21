@@ -1,24 +1,11 @@
 # Create: Up and Away / 机械动力：直上云霄
 
-> **修改版 0.0.3-beta · 2026-12-20**  
+> **修改版 0.1.1-beta · 2026-12-21**  
 > 新增立体穿戴模型、马达运行倒计时和右下角飞行仪表。扭簧恢复为普通材料。沿用原项目许可证。
 
-![穿戴模型正背面与两种电量状态的离线示意图](docs/models.png)
-
-### 试用方法
-
-- 普通扭簧只能用作材料，最多堆叠 64 个。更新旧世界前请备份。0.0.2 里放置的扭簧保留为静态方块，可挖回普通材料，旧储能不再可用。携带旧数据的物品可能无法与新材料合并。
-- 扭簧马达顶部钢轴是唯一接口。无红石时输入动力上弦，转速正负均可，消耗 16 SU/RPM。256 RPM 下需 15 分钟充满。
-- 顶端连接齿轮箱或传动轴，在动力源支路装离合器，负载接在离合器与马达之间。先断开动力源，再给马达红石信号。任意非零储能即可输出 64 RPM、1024 SU。撤销红石暂停，过载或仍被外部驱动时不扣能。空转消耗能量。生存模式挖回保留整单位储能。
-- 马达续航按游戏时间显示为分和秒，满弦 60:00。查看物品说明、戴工程师护目镜、使用 Jade 或空手右键马达。充能时数值表示已有储能可支撑的时长。
-- 飞行服穿戴时使用独立胸甲模型，肩甲跟随手臂。右下角表盘显示百分比和剩余飞行时间，剩余 20% 或更低时改为橙色，按 F1 一同隐藏。图片由几何数据离线生成，字体为示意。
-- 飞行服右键地面或竖轴底面放置，亦可右键空充能架装入。上方接入有动力的竖轴，消耗 8 SU/RPM。256 RPM 下约 20 秒充满，充满瞬间响一次。空手右键取回，手持对空右键穿戴，Alt+F 切换飞行权限，双击跳跃起飞。旧版挂在轴上的服装仍可取回，保留原轴。
-### 验证范围
-
-Java 21 直接编译全部源码通过，已检查资源引用、配方结构、掉落配置与能量计算。通过 Minecraft 模型烘焙检查。未验证完整 Gradle 构建、游戏实际渲染、多人同步或模组联动。测试 JAR 由编译产物与资源直接打包。使用 JDK 21 正常构建后运行 `java -ea -cp build/classes/java/main tools/EnergyCheck.java` 可复测能量公式。
 
 **Target:** Minecraft Java 1.21.1 + NeoForge 21.1.228+ + Create 6.0.10 +
-Create: Aeronautics 1.3.2 + Aeronautics-required Sable.
+Create: Aeronautics 1.2.1 + Aeronautics-required Sable.
 
 
 ### 🎮 Game & Modding
@@ -27,7 +14,7 @@ Create: Aeronautics 1.3.2 + Aeronautics-required Sable.
 ![NeoForge](https://img.shields.io/badge/NeoForge-21.1.228-F15A24?style=for-the-badge)
 ![Create](https://img.shields.io/badge/Create-6.0.10-E5A75B?style=for-the-badge)
 ![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![Aeronautics](https://img.shields.io/badge/Create%20Aeronautics-1.3.2-608CB5?style=flat-square)
+![Aeronautics](https://img.shields.io/badge/Create%20Aeronautics-1.2.1-608CB5?style=flat-square)
 ![Gradle](https://img.shields.io/badge/Gradle-8.14.3-02303A?style=flat-square&logo=gradle&logoColor=white)
 ![Jade](https://img.shields.io/badge/Jade-Optional-51A351?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-Java%20Edition-blue?style=flat-square)
