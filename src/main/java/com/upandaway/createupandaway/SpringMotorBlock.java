@@ -30,7 +30,7 @@ public final class SpringMotorBlock extends KineticBlock implements IBE<SpringMo
             Block.box(2, 4, 2, 14, 12, 14));
 
     @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return state.is(ModRegistry.SPRING.get()) ? COIL : FRAME;
+        return FRAME;
     }
 
     public SpringMotorBlock(Properties properties) {
@@ -59,6 +59,15 @@ public final class SpringMotorBlock extends KineticBlock implements IBE<SpringMo
                 }
             }
         }
+    }
+
+    @Override protected net.minecraft.world.InteractionResult useWithoutItem(
+            BlockState state, Level level, BlockPos pos, net.minecraft.world.entity.player.Player player,
+            net.minecraft.world.phys.BlockHitResult hit) {
+        if (!player.getMainHandItem().isEmpty()) return net.minecraft.world.InteractionResult.PASS;
+        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof SpringMotorBlockEntity motor)
+            player.displayClientMessage(motor.runtimeText(), true);
+        return net.minecraft.world.InteractionResult.sidedSuccess(level.isClientSide());
     }
 
     @Override public boolean hasShaftTowards(LevelReader level, BlockPos pos,

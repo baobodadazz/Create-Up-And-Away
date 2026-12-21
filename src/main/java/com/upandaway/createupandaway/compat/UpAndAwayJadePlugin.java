@@ -36,6 +36,7 @@ public final class UpAndAwayJadePlugin implements IWailaPlugin {
             int percent;
             String key;
             if (accessor.getBlockEntity() instanceof SpringMotorBlockEntity motor) {
+                tooltip.add(motor.runtimeText());
                 percent = motor.getChargePercent();
                 key = "jade.create_up_and_away.motor";
             } else if (accessor.getBlockEntity() instanceof FlightDockBlockEntity dock && !dock.getSuit().isEmpty()) {

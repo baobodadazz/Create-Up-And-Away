@@ -38,10 +38,6 @@ public final class UpAndAway {
             BlockStressValues.CAPACITIES.register(ModRegistry.SPRING_MOTOR.get(), () -> 16.0D);
             BlockStressValues.RPM.register(ModRegistry.SPRING_MOTOR.get(),
                     new BlockStressValues.GeneratedRpm(64, false));
-            BlockStressValues.IMPACTS.register(ModRegistry.SPRING.get(), () -> 8.0D);
-            BlockStressValues.CAPACITIES.register(ModRegistry.SPRING.get(), () -> 8.0D);
-            BlockStressValues.RPM.register(ModRegistry.SPRING.get(),
-                    new BlockStressValues.GeneratedRpm(64, false));
             BlockStressValues.IMPACTS.register(ModRegistry.PLACED_SUIT.get(), () -> 8.0D);
             BlockStressValues.IMPACTS.register(ModRegistry.FLIGHT_DOCK.get(), () -> 8.0D);
         });

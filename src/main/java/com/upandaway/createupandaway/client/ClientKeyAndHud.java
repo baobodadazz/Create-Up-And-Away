@@ -8,7 +8,6 @@ import com.upandaway.createupandaway.UpAndAway;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
@@ -55,22 +54,32 @@ public final class ClientKeyAndHud {
             if (!chest.is(ModRegistry.FLIGHT_SUIT.get())) return;
 
             int charge = EnergyData.get(chest);
-            int max = EnergyData.FULL;
+            GuiGraphics g = event.getGuiGraphics();
+            int w = g.guiWidth();
+            // Clear the hotbar and offhand slot on compact GUI scales.
+            int x = w - 104, y = g.guiHeight() - (w >= 460 ? 32 : 88);
+            boolean low = charge <= EnergyData.FULL / 5;
+            int lit = low ? 0xffed7846 : 0xff46c8bb;
+            int shine = low ? 0xffffc07c : 0xffadfff0;
+            g.blit(ModRegistry.id("textures/gui/altimeter.png"), x, y, 0, 0, 98, 24, 98, 24);
+            int steps = Math.ceilDiv(charge * 10, EnergyData.FULL);
+            for (int i = 0; i < steps; i++) {
+                int left = x + 25 + i * 7;
+                g.fill(left, y+15, left+5, y+19, lit);
+                g.fill(left, y+15, left+5, y+16, shine);
+            }
+            // Pressure needle sweeps 240 degrees, from lower left to lower right.
+            double a = Math.toRadians(150 + 240.0 * charge / EnergyData.FULL);
+            for (int i = 1; i <= 6; i++) {
+                int u = x + 11 + (int)Math.round(i * Math.cos(a));
+                int v = y + 11 + (int)Math.round(i * Math.sin(a));
+                g.fill(u, v, u+1, v+1, shine);
+            }
             int seconds = EnergyData.displaySeconds(charge);
-            int minutes = seconds / 60;
-            int sec = seconds % 60;
-            GuiGraphics gg = event.getGuiGraphics();
-
-            int x = 8, y = 8, width = 92, height = 8;
-            gg.fill(x - 2, y - 2, x + width + 2, y + 24, 0xa80f1d27);
-            gg.drawString(mc.font, Component.translatable("hud.create_up_and_away.power"),
-                    x + 1, y, 0xe8d7a4, true);
-            int by = y + 11;
-            gg.fill(x, by, x + width, by + height, 0xff283943);
-            int fill = (int) ((long) width * charge / max);
-            gg.fill(x, by, x + fill, by + height, 0xff6ec9dc);
-            gg.drawString(mc.font, String.format("%d%%  %02d:%02d", EnergyData.percent(charge), minutes, sec),
-                    x + width + 6, by, 0xffeef5ff, true);
+            String time = (seconds / 60 < 10 ? "0" : "") + seconds / 60 + ":" +
+                    (seconds % 60 < 10 ? "0" : "") + seconds % 60;
+            g.drawString(mc.font, EnergyData.percent(charge) + "%", x+25, y+5, shine, false);
+            g.drawString(mc.font, time, x+93-mc.font.width(time), y+5, 0xffffe5af, false);
         }
     }
     private ClientKeyAndHud() {}

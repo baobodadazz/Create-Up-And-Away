@@ -37,8 +37,9 @@ public final class ModRegistry {
     public static final Supplier<Block> SPRING_MOTOR = BLOCKS.register("spring_motor",
             () -> new SpringMotorBlock(Block.Properties.of().strength(4.0f)
                     .sound(SoundType.COPPER).noOcclusion()));
-    public static final Supplier<Block> SPRING = BLOCKS.register("torsion_spring",
-            () -> new SpringMotorBlock(Block.Properties.of().strength(2.5f)
+    // Reserved for harvesting 0.0.2 saves only. No BlockItem or kinetic connections.
+    public static final Supplier<Block> LEGACY_SPRING = BLOCKS.register("torsion_spring",
+            () -> new Block(Block.Properties.of().strength(2.5f)
                     .sound(SoundType.COPPER).noOcclusion()));
     public static final Supplier<Block> PLACED_SUIT = BLOCKS.register("placed_flight_suit",
             () -> new FlightDockBlock(Block.Properties.of().strength(1.5f)
@@ -64,7 +65,7 @@ public final class ModRegistry {
     public static final Supplier<Item> INCOMPLETE_CORE = ITEMS.register("incomplete_core",
             () -> new IncompleteCoreItem(new Item.Properties().stacksTo(1).fireResistant()));
     public static final Supplier<Item> TORSION_SPRING = ITEMS.register("torsion_spring",
-            () -> new ChargedBlockItem(SPRING.get(), new Item.Properties().stacksTo(1)));
+            () -> new Item(new Item.Properties()));
     public static final Supplier<Item> HOOK_BOOTS = ITEMS.register("hook_boots",
             () -> new ArmorItem(HOOK_MATERIAL, ArmorItem.Type.BOOTS,
                     new Item.Properties().stacksTo(1)
@@ -82,7 +83,7 @@ public final class ModRegistry {
             () -> new BlockItem(FLIGHT_DOCK.get(), new Item.Properties()));
 
     public static final Supplier<BlockEntityType<?>> MOTOR_BE = BLOCK_ENTITIES.register("spring_motor",
-            () -> BlockEntityType.Builder.of(SpringMotorBlockEntity::new, SPRING_MOTOR.get(), SPRING.get()).build(null));
+            () -> BlockEntityType.Builder.of(SpringMotorBlockEntity::new, SPRING_MOTOR.get()).build(null));
     public static final Supplier<BlockEntityType<?>> DOCK_BE = BLOCK_ENTITIES.register("flight_dock",
             () -> BlockEntityType.Builder.of(FlightDockBlockEntity::new, FLIGHT_DOCK.get(), PLACED_SUIT.get()).build(null));
 

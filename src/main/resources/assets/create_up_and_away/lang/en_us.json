@@ -38,7 +38,8 @@
   "block.create_up_and_away.torsion_spring": "Torsion Spring",
   "block.create_up_and_away.placed_flight_suit": "Flight Suit",
   "tooltip.create_up_and_away.place": "Place on a block and connect a shaft above. Empty hand to retrieve.",
-  "tooltip.create_up_and_away.wind": "Wind from above. Disconnect the drive and apply redstone to run.",
+  "tooltip.create_up_and_away.wind": "Wind from above, disengage and power with redstone. Empty hand to check runtime.",
   "goggles.create_up_and_away.locked": "Waiting for external drive to disengage",
-  "goggles.create_up_and_away.empty": "Empty. Disable redstone to rewind."
+  "goggles.create_up_and_away.empty": "Empty. Disable redstone to rewind.",
+  "tooltip.create_up_and_away.runtime": "Runtime left  %s"
 }

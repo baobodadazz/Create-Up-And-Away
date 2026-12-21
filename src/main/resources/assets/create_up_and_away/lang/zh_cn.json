@@ -38,7 +38,8 @@
   "block.create_up_and_away.torsion_spring": "扭簧",
   "block.create_up_and_away.placed_flight_suit": "飞行服装",
   "tooltip.create_up_and_away.place": "右键方块放置，上方接轴充能。空手右键取回。",
-  "tooltip.create_up_and_away.wind": "顶部接轴上弦，断开外部动力后用红石释能。",
+  "tooltip.create_up_and_away.wind": "顶部接轴上弦，脱开动力后用红石释能。空手右键查看续航。",
   "goggles.create_up_and_away.locked": "外部动力仍连接，等待脱开",
-  "goggles.create_up_and_away.empty": "储能耗尽，请关闭红石重新上弦"
+  "goggles.create_up_and_away.empty": "储能耗尽，请关闭红石重新上弦",
+  "tooltip.create_up_and_away.runtime": "可运行时间  %s"
 }

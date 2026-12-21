@@ -20,7 +20,14 @@ public final class EnergyData {
     public static int clamp(int amount) { return Math.clamp(amount, 0, FULL); }
     public static int percent(int value) { return (int) ((long) clamp(value) * 100 / FULL); }
     public static int barWidth(int value) { return (int) ((long) clamp(value) * 13 / FULL); }
-    public static int displaySeconds(int units) { return (int) (((long) clamp(units) * RUN_TICKS + FULL - 1) / FULL / 20); }
+    public static int displaySeconds(int units) {
+        return Math.ceilDiv(clamp(units), 20 * UNIT_PER_RUNNING_TICK);
+    }
+
+    public static String runtime(int units) {
+        int seconds = displaySeconds(units);
+        return String.format(java.util.Locale.ROOT, "%02d:%02d", seconds / 60, seconds % 60);
+    }
 
     public static int get(ItemStack stack) {
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();

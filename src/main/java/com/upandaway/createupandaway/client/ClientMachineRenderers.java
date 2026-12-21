@@ -17,6 +17,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
  */
 public final class ClientMachineRenderers {
     public static void register(IEventBus modBus) {
+        modBus.addListener(SuitArmor::register);
         modBus.addListener(ClientMachineRenderers::onRegisterRenderers);
         modBus.addListener(ClientMachineRenderers::onClientSetup);
     }
